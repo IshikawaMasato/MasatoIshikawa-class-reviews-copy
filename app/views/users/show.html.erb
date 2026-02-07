@@ -1,0 +1,109 @@
+<% content_for :title, @user.display_name %>
+
+<div class="max-w-4xl mx-auto py-8">
+  <div class="bg-white shadow rounded-lg">
+    <!-- ユーザープロフィールヘッダー -->
+    <div class="px-6 py-4 border-b border-gray-200">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-2xl font-bold text-gray-900" data-testid="user-name">
+            <%= @user.display_name %>
+          </h1>
+          <p class="text-sm text-gray-500 mt-1">
+            登録日: <%= @user.created_at.strftime("%Y年%m月%d日") %>
+          </p>
+        </div>
+        
+        <% if current_user == @user %>
+          <div>
+            <%= link_to "プロフィール編集", edit_user_path(@user),
+                        class: "inline-flex items-center px-3 py-2 border border-gray-300 text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500",
+                        data: { testid: "edit-profile-button" } %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    
+    <!-- ユーザー統計 -->
+    <div class="px-6 py-4 border-b border-gray-200">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="text-center">
+          <div class="text-2xl font-bold text-blue-600" data-testid="total-reviews">
+            <%= @user.total_reviews_count %>
+          </div>
+          <div class="text-sm text-gray-500">投稿レビュー数</div>
+        </div>
+        
+        <div class="text-center">
+          <div class="text-2xl font-bold text-green-600" data-testid="average-rating">
+            <%= @user.average_rating_given %>
+          </div>
+          <div class="text-sm text-gray-500">平均評価</div>
+        </div>
+        
+        <div class="text-center">
+          <div class="text-2xl font-bold text-purple-600" data-testid="helpful-reactions">
+            <%= @user.helpful_reactions_received %>
+          </div>
+          <div class="text-sm text-gray-500">受け取った「役立った」</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 最近のレビュー -->
+    <div class="px-6 py-4">
+      <h2 class="text-lg font-medium text-gray-900 mb-4">最近のレビュー</h2>
+      
+      <% if @reviews.any? %>
+        <div class="space-y-4">
+          <% @reviews.each do |review| %>
+            <div class="border border-gray-200 rounded-lg p-4" data-testid="review-card">
+              <div class="flex items-start justify-between">
+                <div class="flex-1">
+                  <h3 class="text-lg font-medium text-gray-900">
+                    <%= link_to review.course.name, course_path(review.course),
+                                class: "hover:text-blue-600" %>
+                  </h3>
+                  <p class="text-sm text-gray-500 mb-2">
+                    担当: <%= review.course.instructor %>
+                  </p>
+                  <p class="text-gray-800 mb-2">
+                    <%= review.title %>
+                  </p>
+                  <p class="text-sm text-gray-600">
+                    <%= truncate(review.content, length: 100) %>
+                  </p>
+                </div>
+                
+                <div class="ml-4 flex-shrink-0">
+                  <div class="text-yellow-400 text-lg">
+                    <%= '★' * review.rating %>
+                  </div>
+                  <div class="text-sm text-gray-500">
+                    <%= time_ago_in_words(review.created_at) %>前
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+        
+        <% if @user.total_reviews_count > 10 %>
+          <div class="mt-6 text-center">
+            <%= link_to "すべてのレビューを見る", "#",
+                        class: "text-blue-600 hover:text-blue-500 font-medium" %>
+          </div>
+        <% end %>
+      <% else %>
+        <div class="text-center py-8">
+          <p class="text-gray-500">まだレビューが投稿されていません。</p>
+          <% if current_user == @user %>
+            <p class="text-sm text-gray-400 mt-2">
+              授業ページからレビューを投稿してみましょう！
+            </p>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

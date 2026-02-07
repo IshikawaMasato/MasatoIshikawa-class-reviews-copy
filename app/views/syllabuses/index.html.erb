@@ -1,0 +1,24 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Syllabuses" %>
+
+<h1>Syllabuses</h1>
+
+<div id="syllabuses">
+  <% if @syllabuses.empty? %>
+    <div class="empty-state" style="text-align: center; padding: 2rem;">
+      <p style="font-size: 3rem; margin-bottom: 1rem;">📚</p>
+      <p style="font-size: 1.1rem; color: #666;">データがありません</p>
+      <p><%= link_to "授業一覧に戻る", syllabuses_path %></p>
+    </div>
+  <% else %>
+    <% @syllabuses.each do |syllabus| %>
+      <%= render syllabus %>
+      <p>
+        <%= link_to "Show this syllabus", syllabus %>
+      </p>
+    <% end %>
+  <% end %>
+</div>
+
+<%= link_to "授業一覧", syllabuses_path %>

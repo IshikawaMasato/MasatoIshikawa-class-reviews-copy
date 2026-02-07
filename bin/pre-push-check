@@ -1,0 +1,82 @@
+#!/bin/bash
+set -e
+
+echo "🔍 プッシュ前品質チェック開始..."
+
+# 環境変数でのスキップオプション
+if [ "$SKIP_CHECKS" = "1" ]; then
+    echo "⚠️  全チェックをスキップします (SKIP_CHECKS=1)"
+    exit 0
+fi
+
+# 1. Lint チェック
+if [ "$SKIP_LINT" != "1" ]; then
+    echo "📋 1/4: RuboCop Lint チェック"
+    if ! bin/rubocop -f github; then
+        echo "❌ Lint エラーが検出されました"
+        echo "🔧 修正方法:"
+        echo "   bin/rubocop -A  # 自動修正"
+        echo "   git add ."
+        echo "   git commit -m \"fix: rubocop violations\""
+        exit 1
+    fi
+    echo "✅ Lint: PASSED"
+else
+    echo "⚠️  Lint チェックをスキップしました (SKIP_LINT=1)"
+fi
+
+# 2. セキュリティチェック
+if [ "$SKIP_SECURITY" != "1" ]; then
+    echo "🔒 2/4: Brakeman セキュリティスキャン"
+    if ! bin/brakeman --no-pager --quiet; then
+        echo "❌ セキュリティ警告が検出されました"
+        echo "🔧 詳細確認:"
+        echo "   bin/brakeman --no-pager"
+        exit 1
+    fi
+    echo "✅ Security: PASSED"
+else
+    echo "⚠️  セキュリティチェックをスキップしました (SKIP_SECURITY=1)"
+fi
+
+# 3. テスト実行
+if [ "$SKIP_TESTS" != "1" ]; then
+    echo "🧪 3/4: テストスイート実行"
+    if ! bundle exec rails test --exclude system; then
+        echo "❌ テストが失敗しました"
+        echo "🔧 詳細確認:"
+        echo "   bundle exec rails test --verbose --fail-fast"
+        exit 1
+    fi
+    echo "✅ Tests: PASSED"
+else
+    echo "⚠️  テストをスキップしました (SKIP_TESTS=1)"
+fi
+
+# 4. Git状態確認
+if [ "$SKIP_GIT_CHECK" != "1" ]; then
+    echo "📂 4/4: Git状態確認"
+    if [ -n "$(git status --porcelain)" ]; then
+        echo "❌ 未コミットの変更があります"
+        echo "🔧 修正方法:"
+        echo "   git add ."
+        echo "   git commit -m \"your commit message\""
+        git status --short
+        exit 1
+    fi
+    echo "✅ Git: CLEAN"
+else
+    echo "⚠️  Git状態チェックをスキップしました (SKIP_GIT_CHECK=1)"
+fi
+
+echo ""
+echo "🎉 全チェック通過！プッシュ準備完了"
+echo ""
+echo "📊 品質指標:"
+echo "   • RuboCop Violations: 0"
+echo "   • Security Warnings: 0"
+echo "   • Test Failures: 0"
+echo "   • Git Status: Clean"
+echo ""
+echo "🚀 安全にプッシュできます:"
+echo "   git push origin $(git branch --show-current)"

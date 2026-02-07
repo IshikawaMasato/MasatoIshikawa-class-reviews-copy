@@ -1,0 +1,182 @@
+name: CI (Lightweight)
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+# 全ジョブ共通の設定
+env:
+  RAILS_ENV: test
+  RUBY_ROOT: "/root/.local/share/mise/installs/ruby/3.4.6"
+  PATH: "/root/.local/bin:/home/runner/bin:/root/.local/share/mise/installs/ruby/3.4.6/bin:/usr/local/bin:/usr/bin:/bin"
+  LD_LIBRARY_PATH: "/root/.local/share/mise/installs/ruby/3.4.6/lib"
+  # miseを完全に無効化してBundlerエラーを防ぐ
+  MISE_DISABLE: "1"
+  MISE_DISABLE_TOOLS: "true"
+  MISE_USE_SYSTEM_RUBY: "1"
+  # Bundlerがmiseを参照しないように無効化
+  BUNDLE_IGNORE_MESSAGES: "true"
+  BUNDLE_SILENCE_ROOT_WARNING: "true"
+  BUNDLE_DISABLE_PLATFORM_WARNINGS: "true"
+
+jobs:
+  # 軽量CI - 必須チェックのみ
+  quick_checks:
+    runs-on: self-hosted
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          # 浅いクローンで高速化
+          fetch-depth: 1
+
+      # セルフホステッドなのでgemキャッシュは不要（永続化される）
+      - name: Set up Ruby environment
+        run: |
+          echo "🔍 Checking Ruby environment..."
+          echo "Ruby: $(ruby --version)"
+          echo "Bundler: $(bundle --version)"
+          echo "Mise available: $(which mise || echo 'mise not found')"
+          echo "Current PATH: $PATH"
+          
+          # miseを完全に無効化
+          unset MISE_DATA_DIR
+          unset MISE_CONFIG_DIR
+          export MISE_DISABLE=1
+          export MISE_DISABLE_TOOLS=true
+          
+          # Bundle configuration
+          bundle config --local path vendor/bundle
+          bundle config --local deployment false
+          bundle config --local cache_path .bundle
+          
+          # Bundlerがmiseを参照しないように無効化
+          bundle config --local disable_local_branch_check true
+          bundle config --local disable_multisource true
+          
+          # Git設定でmiseフックを無効化
+          git config --local core.hooksPath /dev/null 2>/dev/null || true
+          
+          # bundlerがmiseのディレクトリを参照しないようにパスを上書き
+          export GEM_HOME="/root/.local/share/mise/installs/ruby/3.4.6/lib/ruby/gems/3.4.0"
+          export GEM_PATH="$GEM_HOME"
+        shell: bash
+        
+      - name: Install dependencies
+        run: |
+          echo "📦 Installing Ruby dependencies..."
+          
+          # miseを完全に無効化
+          unset MISE_DATA_DIR
+          unset MISE_CONFIG_DIR
+          export MISE_DISABLE=1
+          export MISE_DISABLE_TOOLS=true
+          
+          # bundlerがmiseのディレクトリを参照しないようにパスを上書き
+          export GEM_HOME="/root/.local/share/mise/installs/ruby/3.4.6/lib/ruby/gems/3.4.0"
+          export GEM_PATH="$GEM_HOME"
+          
+          # 既にインストール済みの場合はスキップ
+          if bundle check > /dev/null 2>&1; then
+            echo "Dependencies already satisfied"
+          else
+            echo "Installing dependencies..."
+            bundle install --jobs 4 --retry 3 --quiet
+          fi
+        shell: bash
+        env:
+          MISE_DISABLE: "1"
+          MISE_DISABLE_TOOLS: "true"
+
+      # 重要度順に実行、失敗したら早期終了
+      - name: Security scan (Brakeman)
+        run: |
+          echo "🔍 Running Brakeman security scan..."
+          bin/brakeman --no-pager --quiet
+
+      - name: Code linting (RuboCop)
+        run: |
+          echo "📝 Running RuboCop linting..."
+          bin/rubocop --format simple
+
+      # データベースセットアップ（最小限）
+      - name: Prepare test database
+        run: |
+          # 既存DBがあるかチェック
+          if [ -f storage/test.sqlite3 ]; then
+            echo "📊 Using existing test database"
+            bin/rails db:test:migrate --quiet
+          else
+            echo "📊 Creating test database"
+            bin/rails db:test:prepare --quiet
+          fi
+
+      # 基本テストのみ実行（システムテストはスキップ）
+      - name: Run unit tests
+        run: |
+          echo "🧪 Running unit tests..."
+          bin/rails test --verbose
+
+  # オプション: 手動実行時のみフルテスト
+  full_tests:
+    runs-on: self-hosted
+    if: github.event_name == 'workflow_dispatch'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Ruby environment
+        run: |
+          echo "🔍 Checking Ruby environment..."
+          echo "Ruby: $(ruby --version)"
+          echo "Bundler: $(bundle --version)"
+          echo "Mise available: $(which mise || echo 'mise not found')"
+          
+          # miseを完全に無効化
+          unset MISE_DATA_DIR
+          unset MISE_CONFIG_DIR
+          export MISE_DISABLE=1
+          export MISE_DISABLE_TOOLS=true
+          
+          # Bundle configuration
+          bundle config --local path vendor/bundle
+          bundle config --local deployment false
+          bundle config --local cache_path .bundle
+          
+          # Bundlerがmiseを参照しないように無効化
+          bundle config --local disable_local_branch_check true
+          bundle config --local disable_multisource true
+          
+          # Git設定でmiseフックを無効化
+          git config --local core.hooksPath /dev/null 2>/dev/null || true
+          
+          # bundlerがmiseのディレクトリを参照しないようにパスを上書き
+          export GEM_HOME="/root/.local/share/mise/installs/ruby/3.4.6/lib/ruby/gems/3.4.0"
+          export GEM_PATH="$GEM_HOME"
+          
+          echo "📦 Installing dependencies..."
+          bundle install --jobs 4 --retry 3 --quiet
+        shell: bash
+        env:
+          MISE_DISABLE: "1"
+          MISE_DISABLE_TOOLS: "true"
+
+      - name: Setup test database
+        run: bin/rails db:test:prepare
+
+      - name: Run all tests
+        run: |
+          bin/rails test
+          bin/rails test:system
+
+      - name: Keep screenshots from failed tests
+        uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: screenshots-${{ github.run_id }}
+          path: tmp/screenshots
+          if-no-files-found: ignore

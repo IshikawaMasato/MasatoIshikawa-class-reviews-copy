@@ -1,0 +1,21 @@
+# test/fixtures/courses.yml
+
+one:
+  code: "CS101"
+  name: "コンピュータサイエンス入門"
+  instructor: "田中教授"
+  department: "情報科学部"
+  semester: "前期"
+  year: <%= Date.current.year %>
+  credits: 2
+  description: "コンピュータサイエンスの基本的な概念を学びます。"
+
+two:
+  code: "MA202"
+  name: "線形代数"
+  instructor: "鈴木准教授"
+  department: "理学部"
+  semester: "後期"
+  year: <%= Date.current.year %>
+  credits: 2
+  description: "ベクトル空間と行列について学びます。"

@@ -1,0 +1,70 @@
+<div id="review_form">
+<%= form_with model: review, url: (review.new_record? ? course_reviews_path(@course) : review_path(review)), local: true, class: "space-y-6" do |form| %>
+  <% if review.errors.any? %>
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4" data-testid="error-messages">
+      <h4 class="font-bold">入力エラーがあります:</h4>
+      <ul class="list-disc list-inside">
+        <% review.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="md:col-span-2">
+      <%= form.label :title, "レビューのタイトル", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :title, class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm", required: true %>
+    </div>
+
+    <div class="md:col-span-2">
+      <%= form.label :content, "レビュー内容", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_area :content, rows: 5, class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm", required: true %>
+    </div>
+
+    <div>
+      <%= form.label :rating, "総合評価 (1-5)", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.select :rating, (1..5).to_a, { prompt: '選択してください' }, class: "mt-1 block w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm", required: true %>
+    </div>
+
+    <div>
+      <%= form.label :difficulty, "難易度 (1-5)", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.select :difficulty, (1..5).to_a, { prompt: '選択してください' }, class: "mt-1 block w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %>
+    </div>
+    
+    <div>
+      <%= form.label :workload, "課題量 (1-5)", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.select :workload, (1..5).to_a, { prompt: '選択してください' }, class: "mt-1 block w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %>
+    </div>
+
+    <div class="flex items-center">
+      <%= form.check_box :attendance_required, class: "h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" %>
+      <%= form.label :attendance_required, "出席は必須でしたか？", class: "ml-2 block text-sm text-gray-900" %>
+    </div>
+    
+    <div>
+      <%= form.label :year_taken, "受講した年", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.number_field :year_taken, in: 2000..(Date.current.year), class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm", placeholder: "例: 2023" %>
+    </div>
+
+    <div>
+      <%= form.label :semester_taken, "受講した学期", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.select :semester_taken, %w[前期 後期 通年 集中 その他], { prompt: '選択してください' }, class: "mt-1 block w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %>
+    </div>
+
+    <div class="md:col-span-2">
+      <%= form.label :exam_info, "試験情報（任意）", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_area :exam_info, rows: 3, class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm", placeholder: "試験の形式、持ち込みの可否など" %>
+    </div>
+
+    <div class="md:col-span-2">
+      <%= form.label :tips, "単位取得のコツ（任意）", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_area :tips, rows: 3, class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm", placeholder: "高評価を得るためのアドバイスなど" %>
+    </div>
+  </div>
+
+  <div class="pt-4">
+    <%= form.submit "レビューを投稿する", class: "w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+  </div>
+<% end %>
+</div>

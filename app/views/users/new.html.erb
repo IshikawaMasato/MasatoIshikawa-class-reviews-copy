@@ -1,0 +1,83 @@
+<% content_for :title, "新規登録" %>
+
+<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full space-y-8">
+    <div>
+      <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+        新しいアカウントを作成
+      </h2>
+      <p class="mt-2 text-center text-sm text-gray-600">
+        すでにアカウントをお持ちの方は
+        <%= link_to "ログイン", login_path, class: "font-medium text-blue-600 hover:text-blue-500" %>
+      </p>
+    </div>
+    
+    <%= form_with model: @user, url: users_path, local: true, class: "mt-8 space-y-6", data: { testid: "signup-form" } do |form| %>
+      <% if @user.errors.any? %>
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4" data-testid="error-messages">
+          <h4 class="font-bold">入力エラーがあります:</h4>
+          <ul class="list-disc list-inside">
+            <% @user.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+      
+      <div class="space-y-4">
+        <div>
+          <%= form.label :name, "お名前", class: "block text-sm font-medium text-gray-700" %>
+          <%= form.text_field :name,
+                              class: "mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm",
+                              placeholder: "山田太郎",
+                              data: { testid: "name-input" },
+                              required: true %>
+        </div>
+        
+        <div>
+          <%= form.label :email, "メールアドレス", class: "block text-sm font-medium text-gray-700" %>
+          <%= form.email_field :email,
+                               class: "mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm",
+                               placeholder: "example@email.com",
+                               data: { testid: "email-input" },
+                               required: true %>
+        </div>
+        
+        <div>
+          <%= form.label :student_id, "学籍番号（任意）", class: "block text-sm font-medium text-gray-700" %>
+          <%= form.text_field :student_id,
+                              class: "mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm",
+                              placeholder: "S2024001",
+                              data: { testid: "student-id-input" } %>
+        </div>
+        
+        <div>
+          <%= form.label :password, "パスワード", class: "block text-sm font-medium text-gray-700" %>
+          <%= form.password_field :password,
+                                  class: "mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm",
+                                  placeholder: "8文字以上の英数字",
+                                  data: { testid: "password-input" },
+                                  required: true %>
+          <p class="mt-1 text-xs text-gray-500">
+            英数字を含む8文字以上で入力してください。記号を含めることを推奨します。
+          </p>
+        </div>
+        
+        <div>
+          <%= form.label :password_confirmation, "パスワード確認", class: "block text-sm font-medium text-gray-700" %>
+          <%= form.password_field :password_confirmation,
+                                  class: "mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm",
+                                  placeholder: "パスワードを再入力",
+                                  data: { testid: "password-confirmation-input" },
+                                  required: true %>
+        </div>
+      </div>
+
+      <div>
+        <%= form.submit "アカウントを作成",
+                        class: "group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500",
+                        data: { testid: "signup-button" } %>
+      </div>
+    <% end %>
+  </div>
+</div>

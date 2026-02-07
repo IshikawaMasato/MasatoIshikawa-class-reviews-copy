@@ -1,0 +1,35 @@
+{
+  "name": "masatoishikawa-class-reviews",
+  "version": "1.0.0",
+  "description": "**Rails 8.1.1 + TailwindCSS** による高品質な授業口コミサイト",
+  "main": "tailwind.config.js",
+  "directories": {
+    "doc": "docs",
+    "lib": "lib",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "HOME=/root XDG_RUNTIME_DIR=/tmp playwright test",
+    "test:e2e:ui": "HOME=/root XDG_RUNTIME_DIR=/tmp playwright test --ui",
+    "test:report": "playwright show-report"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/morijyobi-2025-test-e2e/MasatoIshikawa-class-reviews.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/morijyobi-2025-test-e2e/MasatoIshikawa-class-reviews/issues"
+  },
+  "homepage": "https://github.com/morijyobi-2025-test-e2e/MasatoIshikawa-class-reviews#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.10.1",
+    "puppeteer": "^24.31.0",
+    "typescript": "^5.9.3",
+    "wait-on": "^9.0.3"
+  }
+}

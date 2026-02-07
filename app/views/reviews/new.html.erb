@@ -1,0 +1,12 @@
+<% content_for :title, "新しいレビューの投稿" %>
+
+<div class="container mx-auto px-4 py-8">
+  <div class="max-w-3xl mx-auto bg-white rounded-lg shadow-md p-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-2">
+      <%= @course.name %>
+    </h1>
+    <p class="text-gray-600 mb-6">のレビューを投稿する</p>
+
+    <%= render 'form', review: @review, course: @course %>
+  </div>
+</div>

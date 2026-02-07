@@ -1,0 +1,281 @@
+/* 包括的な余白改善 - 各要素に適切な呼吸空間を */
+
+/* =================================
+   グローバル設定
+================================= */
+
+/* すべてのセクションに余白 */
+section {
+  @apply mb-12 md:mb-16 lg:mb-20;
+}
+
+/* すべてのカードに余白 */
+.card, [class*="bg-white"] {
+  @apply mb-6 md:mb-8;
+}
+
+/* =================================
+   テキスト要素の余白
+================================= */
+
+/* 見出しの上下余白 */
+h1 {
+  @apply mb-6 md:mb-8 mt-8 md:mt-10;
+}
+
+h2 {
+  @apply mb-5 md:mb-6 mt-6 md:mt-8;
+}
+
+h3 {
+  @apply mb-4 md:mb-5 mt-5 md:mt-6;
+}
+
+h4, h5, h6 {
+  @apply mb-3 md:mb-4 mt-4 md:mt-5;
+}
+
+/* 段落の余白 */
+p {
+  @apply mb-4 md:mb-6;
+  @apply leading-relaxed md:leading-loose;
+}
+
+/* リストの余白 */
+ul, ol {
+  @apply mb-6 md:mb-8 space-y-3 md:space-y-4;
+}
+
+li {
+  @apply mb-2 md:mb-3;
+}
+
+/* =================================
+   フォーム要素の余白
+================================= */
+
+/* フォームグループ */
+.form-group, 
+[class*="space-y"] > div,
+form > div {
+  @apply mb-6 md:mb-8;
+}
+
+/* ラベルとinputの間 */
+label {
+  @apply mb-2 md:mb-3 block;
+}
+
+/* input/select/textareaの余白 */
+input, select, textarea {
+  @apply mb-4 md:mb-6;
+}
+
+/* ボタンの上余白 */
+button[type="submit"], 
+input[type="submit"],
+.btn {
+  @apply mt-6 md:mt-8;
+}
+
+/* =================================
+   カードとコンテナの余白
+================================= */
+
+/* カード内部の余白を大幅に増加 */
+.card-content,
+.bg-white {
+  @apply p-8 md:p-10 lg:p-12;
+}
+
+/* カード内の各セクション */
+.card-section {
+  @apply mb-8 md:mb-10 pb-8 md:pb-10 border-b border-gray-100 last:border-b-0 last:mb-0 last:pb-0;
+}
+
+/* =================================
+   グリッドとリストの余白
+================================= */
+
+/* グリッドアイテム間の余白 */
+.grid {
+  @apply gap-8 md:gap-10 lg:gap-12;
+}
+
+/* リストアイテムの余白 */
+.list-item,
+[class*="divide-y"] > * {
+  @apply py-6 md:py-8;
+}
+
+/* =================================
+   ナビゲーションの余白
+================================= */
+
+/* ナビゲーションリンク */
+nav a, 
+.nav-link {
+  @apply px-4 md:px-6 py-3 md:py-4;
+}
+
+/* パンくずナビ */
+.breadcrumb {
+  @apply mb-8 md:mb-10 py-4 md:py-6;
+}
+
+/* =================================
+   バッジとタグの余白
+================================= */
+
+.badge,
+.tag,
+[class*="badge"],
+[class*="px-"][class*="py-"][class*="rounded"] {
+  @apply px-4 py-2 md:px-5 md:py-2.5;
+  @apply mr-3 mb-3;
+}
+
+/* =================================
+   レビュー・コメント要素
+================================= */
+
+/* レビューカード */
+.review-card,
+[id^="review-"] {
+  @apply p-8 md:p-10 mb-8 md:mb-10;
+  @apply space-y-6 md:space-y-8;
+}
+
+/* レビュー内の各要素 */
+.review-header {
+  @apply mb-6 md:mb-8;
+}
+
+.review-body {
+  @apply my-6 md:my-8;
+  @apply leading-relaxed md:leading-loose;
+}
+
+.review-footer {
+  @apply mt-6 md:mt-8 pt-6 md:pt-8 border-t;
+}
+
+/* =================================
+   ボタンとアクション要素
+================================= */
+
+/* ボタングループの余白 */
+.button-group,
+.btn-group {
+  @apply space-x-4 md:space-x-6 space-y-3 md:space-y-4;
+}
+
+/* 個別ボタン */
+.btn,
+button {
+  @apply px-6 py-3 md:px-8 md:py-4;
+  @apply mb-3 md:mb-4;
+}
+
+/* =================================
+   統計・メトリクス表示
+================================= */
+
+/* 統計カード */
+.stat-card {
+  @apply p-6 md:p-8 lg:p-10;
+  @apply mb-6 md:mb-8;
+}
+
+.stat-value {
+  @apply mb-3 md:mb-4;
+}
+
+.stat-label {
+  @apply mt-2 md:mt-3;
+}
+
+/* =================================
+   テーブルの余白
+================================= */
+
+table {
+  @apply mb-8 md:mb-10;
+}
+
+th, td {
+  @apply px-6 py-4 md:px-8 md:py-6;
+}
+
+/* =================================
+   アイコンとテキストの組み合わせ
+================================= */
+
+/* アイコン付きテキスト */
+svg + span,
+.icon + * {
+  @apply ml-3 md:ml-4;
+}
+
+/* =================================
+   モーダル・ダイアログ
+================================= */
+
+.modal-content,
+.dialog-content {
+  @apply p-8 md:p-10 lg:p-12;
+}
+
+.modal-header {
+  @apply mb-8 md:mb-10 pb-6 md:pb-8 border-b;
+}
+
+.modal-body {
+  @apply my-8 md:my-10;
+}
+
+.modal-footer {
+  @apply mt-8 md:mt-10 pt-6 md:pt-8 border-t;
+}
+
+/* =================================
+   フラッシュメッセージ
+================================= */
+
+.alert,
+.notice,
+.flash {
+  @apply p-6 md:p-8 mb-8 md:mb-10;
+  @apply space-y-3 md:space-y-4;
+}
+
+/* =================================
+   画像とメディア
+================================= */
+
+img, 
+video,
+iframe {
+  @apply mb-6 md:mb-8;
+}
+
+/* =================================
+   特殊なレイアウト
+================================= */
+
+/* サイドバー */
+.sidebar {
+  @apply p-8 md:p-10 space-y-8 md:space-y-10;
+}
+
+/* フッター */
+footer {
+  @apply mt-16 md:mt-20 lg:mt-24;
+  @apply pt-12 md:pt-16 lg:pt-20;
+}
+
+/* ヘッダー */
+header {
+  @apply mb-12 md:mb-16 lg:mb-20;
+  @apply pb-8 md:pb-10 lg:pb-12;
+}

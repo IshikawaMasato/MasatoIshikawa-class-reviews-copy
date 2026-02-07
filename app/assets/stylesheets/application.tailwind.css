@@ -1,0 +1,197 @@
+
+/* トースト通知 */
+#toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 24rem;
+}
+
+.toast {
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(10px);
+  transform: translateX(400px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.toast.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.toast-success {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(5, 150, 105, 0.95));
+  color: white;
+}
+
+.toast-error {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.95), rgba(220, 38, 38, 0.95));
+  color: white;
+}
+
+.toast-warning {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.95), rgba(217, 119, 6, 0.95));
+  color: white;
+}
+
+.toast-info {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.95), rgba(37, 99, 235, 0.95));
+  color: white;
+}
+
+.toast-close {
+  opacity: 0.7;
+  transition: opacity 0.2s;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  color: inherit;
+}
+
+.toast-close:hover {
+  opacity: 1;
+}
+
+/* プログレスバー */
+.progress-bar {
+  height: 4px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  transition: width 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+/* 改善されたフォームスタイル */
+.form-input-enhanced {
+  @apply w-full px-4 py-3 border-2 border-gray-300 rounded-xl 
+         focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 
+         transition-all duration-200 outline-none
+         placeholder:text-gray-400;
+}
+
+.form-input-enhanced:hover {
+  @apply border-gray-400;
+}
+
+.form-input-enhanced.error {
+  @apply border-red-500 focus:border-red-500 focus:ring-red-500/10;
+}
+
+/* バッジ改善 */
+.badge-enhanced {
+  @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full 
+         text-sm font-medium transition-all duration-200;
+}
+
+.badge-enhanced:hover {
+  @apply shadow-md transform scale-105;
+}
+
+/* カードグローエフェクト */
+.card-glow {
+  position: relative;
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(45deg, #3b82f6, #8b5cf6, #ec4899);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card-glow:hover::before {
+  opacity: 1;
+}
+
+/* 余白とスペーシングの改善 */
+
+/* コンテナの基本余白 */
+.container-spacing {
+  @apply px-6 py-8 md:px-8 md:py-12 lg:px-12 lg:py-16;
+}
+
+/* カード間のスペーシング */
+.card-grid {
+  @apply grid gap-6 md:gap-8 lg:gap-10;
+}
+
+/* セクション間の余白 */
+.section-spacing {
+  @apply mb-12 md:mb-16 lg:mb-20;
+}
+
+/* テキスト周りの余白 */
+.text-spacing {
+  @apply space-y-4 md:space-y-6;
+}
+
+/* フォーム要素の余白 */
+.form-spacing {
+  @apply space-y-6 md:space-y-8;
+}
+
+/* リスト要素の余白 */
+.list-spacing > * + * {
+  @apply mt-4 md:mt-6;
+}
+
+/* 読みやすい行間 */
+.readable-text {
+  @apply leading-relaxed md:leading-loose;
+}
+
+/* カード内の余白 */
+.card-padding {
+  @apply p-6 md:p-8 lg:p-10;
+}
+
+/* 小さいカードの余白 */
+.card-padding-sm {
+  @apply p-4 md:p-5 lg:p-6;
+}
+
+/* ボタンの余白 */
+.button-spacing {
+  @apply px-6 py-3 md:px-8 md:py-4;
+}
+
+/* ヘッダー下の余白 */
+.header-spacing {
+  @apply mt-4 mb-8 md:mt-6 md:mb-12;
+}

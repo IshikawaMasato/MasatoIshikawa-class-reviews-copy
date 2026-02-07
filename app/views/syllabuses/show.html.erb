@@ -1,0 +1,55 @@
+<% content_for :title, @syllabus.name %>
+
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- パンくずナビ -->
+    <nav class="mb-6" aria-label="Breadcrumb">
+      <%= link_to "← 授業一覧", syllabuses_path, class: "text-blue-600 hover:text-blue-800 font-medium" %>
+    </nav>
+
+    <!-- シラバス情報カード -->
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+      <div class="bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-8 text-white">
+        <div class="flex items-center mb-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-white/20">
+            <%= @syllabus.code %>
+          </span>
+        </div>
+        <h1 class="text-3xl font-bold">
+          <%= @syllabus.name %>
+        </h1>
+      </div>
+
+      <div class="px-6 py-8">
+        <div class="space-y-4">
+          <div class="border-b pb-4">
+            <h2 class="text-sm font-semibold text-gray-500 uppercase mb-2">授業コード</h2>
+            <p class="text-lg text-gray-900"><%= @syllabus.code %></p>
+          </div>
+
+          <div class="border-b pb-4">
+            <h2 class="text-sm font-semibold text-gray-500 uppercase mb-2">授業名</h2>
+            <p class="text-lg text-gray-900"><%= @syllabus.name %></p>
+          </div>
+
+          <% if @syllabus.respond_to?(:courses) && @syllabus.courses.any? %>
+            <div class="pt-4">
+              <h2 class="text-lg font-semibold text-gray-900 mb-4">関連する授業</h2>
+              <div class="space-y-2">
+                <% @syllabus.courses.each do |course| %>
+                  <%= link_to course.name, course_path(course), 
+                      class: "block px-4 py-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors" %>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-gray-50 border-t">
+        <%= link_to "授業一覧に戻る", syllabuses_path, 
+            class: "inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors" %>
+      </div>
+    </div>
+  </div>
+</div>

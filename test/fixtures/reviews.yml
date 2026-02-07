@@ -1,0 +1,35 @@
+# test/fixtures/reviews.yml
+
+one:
+  user: one # users.ymlの:oneを参照
+  course: one # courses.ymlの:oneを参照
+  rating: 5
+  difficulty: 3
+  workload: 2
+  title: "非常に分かりやすい授業でした"
+  content: "この授業はコンピュータサイエンスの基礎を固めるのに最適です。田中教授の説明は明快で、課題も適切でした。"
+  published: true
+  created_at: <%= 2.days.ago %>
+
+two:
+  user: two # users.ymlの:twoを参照
+  course: one # courses.ymlの:oneを参照
+  rating: 4
+  difficulty: 4
+  workload: 4
+  title: "内容は良いが少し難しい"
+  content: "授業の内容は充実していますが、予習復習が欠かせません。数学的な素養が求められる場面もありました。"
+  published: true
+  created_at: <%= 1.day.ago %>
+
+# 別のコースへのレビュー
+three:
+  user: one # users.ymlの:oneを参照
+  course: two # courses.ymlの:twoを参照
+  rating: 3
+  difficulty: 2
+  workload: 3
+  title: "線形代数の基礎"
+  content: "ごく標準的な線形代数の授業です。可もなく不可もなしといったところです。単位取得は難しくありません。"
+  published: true
+  created_at: <%= Time.now %>

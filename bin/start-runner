@@ -1,0 +1,19 @@
+#!/bin/bash
+set -e
+
+# プロジェクトのルートディレクトリを取得
+PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+RUNNER_DIR="$PROJECT_ROOT/actions-runner"
+
+# ランナーディレクトリが存在するか確認
+if [ ! -d "$RUNNER_DIR" ]; then
+  echo "Error: actions-runner directory not found at $RUNNER_DIR"
+  exit 1
+fi
+
+echo "Starting GitHub Actions Runner..."
+cd "$RUNNER_DIR"
+
+# rootでの実行を許可して起動
+export RUNNER_ALLOW_RUNASROOT=1
+./run.sh

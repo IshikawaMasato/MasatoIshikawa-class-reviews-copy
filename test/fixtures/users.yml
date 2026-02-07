@@ -1,0 +1,28 @@
+# テスト用のUserフィクスチャ
+one:
+  email: user1@example.com
+  password_digest: <%= BCrypt::Password.create('password123!') %>
+  name: 山田太郎
+  student_id: S2024001
+  active: true
+
+two:
+  email: user2@example.com
+  password_digest: <%= BCrypt::Password.create('password123!') %>
+  name: 佐藤花子
+  student_id: S2024002
+  active: true
+
+inactive_user:
+  email: inactive@example.com
+  password_digest: <%= BCrypt::Password.create('password123!') %>
+  name: 非アクティブユーザー
+  student_id: S2024999
+  active: false
+
+admin_user:
+  email: admin@example.com
+  password_digest: <%= BCrypt::Password.create('password123!') %>
+  name: 管理者
+  student_id: ADMIN001
+  active: true
