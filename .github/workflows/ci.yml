@@ -174,7 +174,7 @@ jobs:
           bin/rails test:system
 
       - name: Keep screenshots from failed tests
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: screenshots-${{ github.run_id }}
